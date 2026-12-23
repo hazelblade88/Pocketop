@@ -3,7 +3,8 @@
 <p align="center">Turn your Android phone into a desktop on your Windows PC.</p>
 
 ![Pocketop preview](assets/preview.png)
-*Preview captured with a simulated phone.*
+<img width="1917" height="1198" alt="image" src="https://github.com/user-attachments/assets/96469122-0184-4464-9b58-6babfefca920" />
+
 
 ## Features
 - Android apps in separate desktop windows, with snap, fill and saved layouts
