@@ -16,15 +16,17 @@
 
 ## Requirements
 - Windows PC with [Python 3](https://www.python.org/downloads/)
-- [scrcpy](https://github.com/Genymobile/scrcpy) 5.1 for Windows
+- Internet connection for the first run
 - Android phone with USB debugging on. Developed on an OPPO CPH2705 (Android 16).
 
 ## Setup
-1. Download scrcpy and extract it.
-2. Copy `pocketop.py` and the `assets` folder into the scrcpy folder.
-3. Optional: put `PocketopCompanion.apk` (from Releases) in the same folder.
-4. Connect the phone and allow USB debugging.
-5. Run `python pocketop.py`. The first run needs an internet connection to install PySide6.
+1. Download this project (**Code > Download ZIP**) and extract it.
+2. Optional: put `PocketopCompanion.apk` (from Releases) next to `pocketop.py`.
+3. Connect the phone and allow USB debugging.
+4. Run `python pocketop.py`.
+
+On the first run, Pocketop installs PySide6 and downloads [scrcpy](https://github.com/Genymobile/scrcpy) 5.1
+(which includes ADB) from its official GitHub release. You don't need to download scrcpy yourself.
 
 ## Troubleshooting
 **A title bar (back, minimise, close) covers the top of app windows.**

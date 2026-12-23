@@ -34,6 +34,7 @@ CONFIG = os.path.join(HERE, "pocketop.json")
 ICON_DIR = os.path.join(HERE, "pocketop_icons")
 APK = os.path.join(HERE, "PocketopCompanion.apk")
 COMPANION = "content://com.naveen.pocketop.companion"
+SCRCPY_VERSION = "5.1"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 if WIN:
@@ -1518,8 +1519,43 @@ class Desktop(QWidget):
         QApplication.quit()
 
 
+def ensure_scrcpy():
+    """First run on Windows: fetch the official scrcpy release (it includes adb) into this folder."""
+    if not WIN or (os.path.isfile(SCRCPY) and os.path.isfile(ADB)):
+        return
+    import hashlib
+    import platform
+    import urllib.request
+    arch = "win64" if platform.machine().endswith("64") else "win32"
+    name = f"scrcpy-{arch}-v{SCRCPY_VERSION}.zip"
+    base = f"https://github.com/Genymobile/scrcpy/releases/download/v{SCRCPY_VERSION}/"
+    try:
+        print(f"Downloading {name} from Genymobile's GitHub (one time)...")
+        with urllib.request.urlopen(base + name, timeout=120) as response:
+            data = response.read()
+        with urllib.request.urlopen(base + "SHA256SUMS.txt", timeout=60) as response:
+            sums = response.read().decode()
+        expected = next((line.split()[0] for line in sums.splitlines() if line.endswith(name)), None)
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError("the download did not match its checksum")
+        with zipfile.ZipFile(io.BytesIO(data)) as bundle:
+            for item in bundle.infolist():
+                filename = os.path.basename(item.filename)
+                target = os.path.join(HERE, filename)
+                if filename and not item.is_dir() and not os.path.exists(target):
+                    with open(target, "wb") as file:
+                        file.write(bundle.read(item))
+        print("scrcpy is ready.")
+    except Exception as error:
+        print(f"Could not download scrcpy: {error}")
+        print("Download it from https://github.com/Genymobile/scrcpy/releases and put pocketop.py in its folder.")
+        input("Press Enter to close.")
+        sys.exit(1)
+
+
 def main():
     global desk, bridge
+    ensure_scrcpy()
     load_settings()
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
